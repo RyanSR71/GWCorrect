@@ -7,7 +7,7 @@ author = 'Ryan Johnson'
 
 html_show_copyright = False
 
-version = '1.0'
+version = '1.0.0'
 
 # -- General configuration
 
