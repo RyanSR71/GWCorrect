@@ -169,14 +169,14 @@ def binary_black_hole_correction_conversion(parameters):
     phi_tilde_keys = [key for key in parameters if 'phi_tilde_' in key]
 
     if 'xi_0' and 'xi_n' in parameters.keys():
-        n = len(delta_xi_keys) + 2 #add an extra 1 to account for xi_0
+        n = len(delta_xi_keys) + 1 #add an extra 1 to account for xi_0
     else:
         n = 0
 
-    if n > 2:
+    if n > 1:
         delta_xis = [parameters[key] for key in delta_xi_keys]
         dimensionless_frequency_nodes = dimensionless_frequency_nodes_from_delta_xis(parameters['xi_0'],parameters['xi_n'],delta_xis)
-    elif n == 2:
+    elif n == 1:
         dimensionless_frequency_nodes = [parameters['xi_0'],parameters['xi_n']]
     else:
         dimensionless_frequency_nodes = [0.1,1/np.pi] #arbitrary
@@ -184,33 +184,35 @@ def binary_black_hole_correction_conversion(parameters):
     converted_parameters['dimensionless_frequency_nodes'] = dimensionless_frequency_nodes
 
     if 'alpha_tilde_0' in alpha_tilde_keys:
-        correction = 0
-    elif 'phi_tilde_0' in phi_tilde_keys:
-        correction = 0
+        dA_correction = 0
     else:
-        correction = 1
+        dA_correction = 1
+    if 'phi_tilde_0' in phi_tilde_keys:
+        dphi_correction = 0
+    else:
+        dphi_correction = 1
     
     if len(alpha_tilde_keys) == 0:
         correct_amplitude = False
-    elif len(alpha_tilde_keys)+correction == n:
+    elif len(alpha_tilde_keys)+dA_correction == n+1:
         alpha_tildes = [parameters[key] for key in alpha_tilde_keys]
         if not any(alpha_tildes):
             correct_amplitude = False
         else:
             correct_amplitude = True
     else:
-        raise Exception(f'Amplitude correction does not have the same number of parameters as frequency nodes! alpha_tildes: {len(alpha_tilde_keys)} n: {n}')
+        raise Exception(f'Amplitude correction does not have the same number of parameters as frequency nodes! alpha_tildes: {len(alpha_tilde_keys)+dA_correction} n_total: {n+1}')
     
     if len(phi_tilde_keys) == 0:
         correct_phase = False
-    elif len(phi_tilde_keys)+correction == n:
+    elif len(phi_tilde_keys)+dphi_correction == n+1:
         phi_tildes = [parameters[key] for key in phi_tilde_keys]
         if not any(phi_tildes):
             correct_phase = False
         else:
             correct_phase = True
     else:
-        raise Exception(f'Phase correction does not have the same number of parameters as frequency nodes! phi_tildes: {len(phi_tilde_keys)} n: {n}')
+        raise Exception(f'Phase correction does not have the same number of parameters as frequency nodes! phi_tildes: {len(phi_tilde_keys)+dphi_correction} n_total: {n+1}')
     
     if correct_amplitude and correct_phase:
             converted_parameters['alpha_tildes'] = alpha_tildes
