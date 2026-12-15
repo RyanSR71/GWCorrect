@@ -74,8 +74,6 @@ def smooth_interpolation(full_grid,nodes,parameters,gamma):
     new_data = rolling_average(data,gamma)
     
     output = np.interp(full_grid,temp_grid,new_data)
-    if np.abs(output[0]) > 0:
-        output -= output[0]
 
     return output
 
