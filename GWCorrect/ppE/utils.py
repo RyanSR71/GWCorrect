@@ -106,7 +106,7 @@ def ringdown_frequency(strain,frequency_array, total_mass):
     f_RD = freqs[i_min + i_fLR]
     return f_RD
 
-def apply_ppe_correction(strain,frequency_array, total_mass, ppe_beta, ppe_b, ppe_delta_epsilon=0.0, Mfreq_IM = 0.018, ratio_f_MR_to_f_RD=0.75, aligned=True):
+def apply_ppe_correction(strain,frequency_array, total_mass, ppe_beta, ppe_b, ppe_delta_epsilon=0.0, Mfreq_IM = 0.018, ratio_f_MR_to_f_RD=0.5, aligned=True):
     """Applies the parameterized post-Einsteinian corrections to a waveform
     in the frequency domain such that the phase is first-differentiable across
     the different frequency regimes, where a different correction is
@@ -157,7 +157,7 @@ def apply_ppe_correction(strain,frequency_array, total_mass, ppe_beta, ppe_b, pp
     f_MR = freqs[i_MR]
 
     # Transition velocities, dimensionless.
-    v_IM = keplerian_velocity(f_IM, total_mass_in_seconds)
+    v_IM = keplerian_velocity(f_IM, total_mass_in_seconds, 1)
 
     # Array of phase changes.
     phase_change = np.zeros_like(freqs)
